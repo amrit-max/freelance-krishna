@@ -64,8 +64,124 @@ if (motion.matches && 'IntersectionObserver' in window) {
     .forEach((item) => observer.observe(item));
 }
 
+const gallery = one('.gallery');
 const categories = one('.categories');
 if (categories) {
+  const cards = one('.cards');
+  const controls = one('.product-controls');
+  const [previous, playback, next] = controls.querySelectorAll('button');
+  const position = controls.querySelector('span');
+  const section = cards.closest('.products');
+  let count;
+  let timer;
+  let inView = false;
+  let paused = false;
+  let touching = false;
+
+  function syncProducts() {
+    count = cards.querySelectorAll('article:not([hidden])').length;
+    controls.hidden = count < 2;
+    updatePosition();
+    scheduleSlide();
+  }
+
+  function cardStep() {
+    // The first and last products both snap to the center.
+    return (cards.scrollWidth - cards.clientWidth) / (count - 1);
+  }
+
+  function updatePosition() {
+    if (!mobile.matches || controls.hidden) return;
+    const index = Math.max(0, Math.min(count - 1, Math.round(cards.scrollLeft / cardStep())));
+    const label = (index + 1) + ' / ' + count;
+    if (position.textContent === label) return;
+    position.textContent = label;
+    previous.disabled = index === 0;
+    next.disabled = index === count - 1;
+  }
+
+  function moveProduct(direction) {
+    cards.scrollBy({ left: direction * cardStep(), behavior: motion.matches ? 'smooth' : 'instant' });
+    scheduleSlide();
+  }
+
+  function wrapToStart() {
+    // Slide the last card out beside the first without scrolling back through the entire range.
+    const items = cards.querySelectorAll('article:not([hidden])');
+    const step = cardStep();
+    cards.style.scrollSnapType = 'none';
+    cards.scrollLeft = 0;
+    const timing = { duration: 340, easing: 'ease-out' };
+    function slide(item, end) {
+      return item.animate(
+        { transform: [`translateX(${end + step}px)`, `translateX(${end}px)`] },
+        timing
+      );
+    }
+    slide(items[0], 0);
+    if (items.length > 2) slide(items[1], 0);
+    const outgoing = slide(items[items.length - 1], -step * items.length);
+    outgoing.onfinish = outgoing.oncancel = () => cards.style.removeProperty('scroll-snap-type');
+  }
+
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (!mobile.matches || !motion.matches || !inView || paused || touching || controls.hidden ||
+        document.hidden || section.querySelector(':focus-visible')) return;
+    timer = setTimeout(() => {
+      if (gallery.open) return;
+      if (next.disabled) {
+        wrapToStart();
+        scheduleSlide();
+      } else {
+        moveProduct(1);
+      }
+    }, 2000);
+  }
+
+  function syncPlayback() {
+    playback.hidden = !motion.matches;
+    playback.classList.toggle('paused', paused);
+    playback.setAttribute('aria-label', tr(paused ? 'Resume product slideshow' : 'Pause product slideshow'));
+    position.setAttribute('aria-live', paused || !motion.matches ? 'polite' : 'off');
+    scheduleSlide();
+  }
+
+  playback.onclick = () => {
+    paused = !paused;
+    syncPlayback();
+  };
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.5;
+      scheduleSlide();
+    }, { threshold: 0.5 });
+    visibility.observe(cards);
+  }
+  section.addEventListener('touchstart', () => {
+    touching = true;
+    clearTimeout(timer);
+  }, { passive: true });
+  function releaseTouch(event) {
+    touching = event.touches.length > 0;
+    scheduleSlide();
+  }
+  section.addEventListener('touchend', releaseTouch);
+  section.addEventListener('touchcancel', releaseTouch);
+  section.addEventListener('wheel', scheduleSlide, { passive: true });
+  section.addEventListener('focusin', scheduleSlide);
+  section.addEventListener('focusout', () => queueMicrotask(scheduleSlide));
+  gallery.addEventListener('close', scheduleSlide);
+  document.addEventListener('visibilitychange', scheduleSlide);
+  document.addEventListener('languagechange', syncPlayback);
+  motion.addEventListener('change', syncPlayback);
+  mobile.addEventListener('change', scheduleSlide);
+  syncPlayback();
+  previous.onclick = () => moveProduct(-1);
+  next.onclick = () => moveProduct(1);
+  cards.addEventListener('scroll', updatePosition);
+  window.addEventListener('resize', updatePosition);
+  syncProducts();
   categories.hidden = false;
   categories.addEventListener('click', (event) => {
     const selected = event.target.closest('[data-filter]');
@@ -77,6 +193,8 @@ if (categories) {
     all('.cards article').forEach((card) => {
       card.hidden = category !== 'all' && card.dataset.category !== category;
     });
+    cards.scrollLeft = 0;
+    syncProducts();
     updateChat(
       category === 'irrigation'
         ? 'Irrigation fittings'
@@ -87,7 +205,6 @@ if (categories) {
   });
 }
 
-const gallery = document.querySelector('.gallery');
 if (gallery?.showModal) {
   const image = gallery.querySelector('img');
   const counter = gallery.querySelector('p');

@@ -150,7 +150,7 @@
           <button type="button" data-filter="irrigation" aria-pressed="false">Irrigation fittings</button>
         </div>
       </div>
-      <div class="cards">
+      <div class="cards" id="product-cards">
         <article data-category="appliances">
           <figure class="product-photos">
             <a class="photo-link" data-explorer="stand" data-description="Krishna brackets and packaging" href="assets/outdoor-ac-stand.webp" aria-label="View 3 photos of the Outdoor AC Stand">
@@ -264,6 +264,17 @@
             <a class="button outline" href="contact.html?product=clamp-63#enquiry" aria-label="Send Enquiry about the Clamp 63">Send Enquiry <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </article>
+      </div>
+      <div class="product-controls" hidden>
+        <button type="button" aria-label="Previous product" aria-controls="product-cards">←</button>
+        <span aria-atomic="true"></span>
+        <button class="product-playback" type="button" aria-controls="product-cards" hidden>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+            <path class="pause-icon" d="M8 5v14M16 5v14" stroke-width="4"/>
+            <path class="play-icon" d="M6 4v16l13-8Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button type="button" aria-label="Next product" aria-controls="product-cards">→</button>
       </div>
     </section>
 
