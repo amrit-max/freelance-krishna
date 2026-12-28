@@ -16,13 +16,27 @@ const irrigationProducts = new Map([
 const params = new URLSearchParams(location.search);
 const hasWhatsApp = business.whatsapp !== '910000000000' && /^[1-9]\d{7,14}$/.test(business.whatsapp);
 
+function enquiryProduct(slug, variant) {
+  const product = products.get(slug) || irrigationProducts.get(slug);
+  if (!product) return '';
+  const name = tr(product);
+  if (slug === 'outdoor' && ['19', '24', '36'].includes(variant))
+    return name + ' (' + tr('Size') + ' ' + variant + ')';
+  if (slug === 'trolley' && ['Black', 'White', 'Grey'].includes(variant))
+    return name + ' (' + tr(variant) + ')';
+  return name;
+}
+
 function whatsappLink(text) {
   const recipient = hasWhatsApp ? business.whatsapp : '';
   return 'https://wa.me/' + recipient + '?text=' + encodeURIComponent(text);
 }
-function updateChat(product) {
+let chatProduct;
+function updateChat(product, variant) {
+  chatProduct = { product, variant };
   const link = one('.whatsapp');
-  const subject = product ? tr(product) : tr('AC stands, washing machine trolleys and irrigation fittings');
+  const subject = enquiryProduct(product, variant) ||
+    tr(product || 'AC stands, washing machine trolleys and irrigation fittings');
   link.href = whatsappLink(
     hindi
       ? 'नमस्ते, मुझे ' + subject + ' की जानकारी चाहिए।'
@@ -147,7 +161,7 @@ function initDetails() {
     return pin;
   });
   let current = 0;
-  function show(i) {
+  function show(i, refreshChat = true) {
     current = i;
     const [view, , , src, name, copy, x, y] = parts[i];
     const ac = view === 'stand';
@@ -175,7 +189,7 @@ function initDetails() {
     one('.part-copy').textContent = tr(copy);
     one('.detail a').href = 'contact.html?product=' + slug + '#enquiry';
     if (!preference.matches) zoom.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 250 });
-    updateChat(products.get(slug));
+    if (refreshChat) updateChat(slug);
   }
   all('[data-view]').forEach((b) => (b.onclick = () => show(b.dataset.view === 'stand' ? 5 : 0)));
   one('.flip').onclick = () => show(current < 3 ? 3 : 0);
@@ -189,7 +203,7 @@ function initDetails() {
       })
   );
   show(0);
-  document.addEventListener('languagechange', () => show(current));
+  document.addEventListener('languagechange', () => show(current, false));
 }
 function initFinder() {
   const finder = one('#finder'),
@@ -260,7 +274,7 @@ function initFinder() {
     }
     requestAnimationFrame(tick);
   };
-  function update() {
+  function update(refreshChat = true) {
     const slug = washer ? 'trolley' : mount.value;
     const query = new URLSearchParams({ product: slug });
     const name = products.get(slug);
@@ -272,7 +286,7 @@ function initFinder() {
       if (valid) query.set(key, input.value);
     });
     cta.href = 'contact.html?' + query + '#enquiry';
-    updateChat(name);
+    if (refreshChat) updateChat(slug);
   }
   choices.forEach(
     (b) =>
@@ -297,7 +311,7 @@ function initFinder() {
   };
   function sync() {
     guide(!drawing.hasAttribute('hidden'));
-    update();
+    update(false);
     schedule();
   }
   sync();
@@ -313,9 +327,6 @@ if (one('.hero-art')) {
   initDetails();
   initFinder();
 }
-function resetChat() {
-  const slug = params.get('product');
-  updateChat(products.get(slug) || irrigationProducts.get(slug));
-}
-resetChat();
-document.addEventListener('languagechange', resetChat);
+const initialProduct = params.get('product');
+updateChat(enquiryProduct(initialProduct) ? initialProduct : null, params.get('variant'));
+document.addEventListener('languagechange', () => updateChat(chatProduct.product, chatProduct.variant));

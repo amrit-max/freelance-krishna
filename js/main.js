@@ -182,6 +182,27 @@ if (categories) {
   cards.addEventListener('scroll', updatePosition);
   window.addEventListener('resize', updatePosition);
   syncProducts();
+  all('.variants').forEach((group) => {
+    const slug = group.dataset.product;
+    const link = group.closest('.card-copy').querySelector('.button');
+    group.addEventListener('click', (event) => {
+      const option = event.target.closest('button');
+      if (!option) return;
+      const selected = option.getAttribute('aria-pressed') !== 'true';
+      group.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', selected && button === option);
+      });
+      const url = new URL(link.href);
+      if (selected) url.searchParams.set('variant', option.value);
+      else url.searchParams.delete('variant');
+      link.href = url.href;
+      updateChat(slug, url.searchParams.get('variant'));
+      if (mobile.matches && selected && motion.matches) {
+        paused = true;
+        syncPlayback();
+      }
+    });
+  });
   categories.hidden = false;
   categories.addEventListener('click', (event) => {
     const selected = event.target.closest('[data-filter]');
@@ -302,7 +323,7 @@ if (form) {
     one('.order-info').hidden = !trade;
     city.disabled = quantity.disabled = !trade;
     const subject = kind.selectedOptions[0].textContent;
-    const item = product ? tr(product) : '';
+    const item = enquiryProduct(slug, params.get('variant'));
     const brand = irrigation || !product ? 'Aastha Irrigation Solutions' : 'Krishna';
     form.elements.subject.value = [brand, item, subject].filter(Boolean).join(' ');
     const dimensions = (irrigation ? [] : ['width', 'depth'])
