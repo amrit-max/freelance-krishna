@@ -65,6 +65,10 @@ html { scroll-padding-bottom:82px; }
   .drawing path { animation:rise .4s ease-out; }
 }
 .range-heading,.explore-heading,.detail-info { justify-content:space-between; }
+.range-heading { gap:20px; }
+.range-heading .categories { flex-wrap:nowrap; }
+.range-heading .categories button { font-size:.88rem; padding:10px 14px; }
+.gallery:has(.gallery-controls[hidden]) .gallery-image { height:clamp(110px, 94dvh - 88px, 68dvh); }
 .products h2::after { display:none; }
 .cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(15px,1.5vw,24px); }
 .cards article {
@@ -194,7 +198,9 @@ html { scroll-padding-bottom:82px; }
   .hero-actions .text-link { font-size:.9rem; }
   .hero-actions .button { gap:12px; padding-inline:20px; }
   .fan-button { width:min(29%,150px); left:max(38.8%,50% - 58px); top:35%; }
-  .range-heading { justify-content:center; gap:5px 20px; }
+  .range-heading { justify-content:center; gap:18px; }
+  .range-heading .categories { width:100%; max-width:420px; gap:3px; }
+  .range-heading .categories button { padding:8px 6px; font-size:.8rem; }
   .products h2::after { display:block; }
   .cards { margin-top:18px; grid-template-columns:1fr; max-width:420px; }
   .cards article { gap:12px; }

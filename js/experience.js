@@ -7,6 +7,12 @@ const products = new Map([
   ['floor', 'Floor AC Stand'],
   ['latch-clamp', 'Latch Clamp AC Stand'],
 ]);
+const irrigationProducts = new Map([
+  ['irrigation-clamp', 'Irrigation Clamp'],
+  ['sprinkler-foot-top', 'Sprinkler Foot Top'],
+  ['irrigation-band', 'Irrigation Band'],
+  ['clamp-63', 'Clamp 63'],
+]);
 const params = new URLSearchParams(location.search);
 const hasWhatsApp = business.whatsapp !== '910000000000' && /^[1-9]\d{7,14}$/.test(business.whatsapp);
 
@@ -16,11 +22,11 @@ function whatsappLink(text) {
 }
 function updateChat(product) {
   const link = one('.whatsapp');
-  const subject = product ? tr(product) : tr('AC stands and washing machine trolleys');
+  const subject = product ? tr(product) : tr('AC stands, washing machine trolleys and irrigation fittings');
   link.href = whatsappLink(
     hindi
-      ? 'नमस्ते, मुझे कृष्णा के ' + subject + ' की जानकारी चाहिए।'
-      : 'Hello, I would like to know more about Krishna ' + subject + '.'
+      ? 'नमस्ते, मुझे ' + subject + ' की जानकारी चाहिए।'
+      : 'Hello, I would like to know more about ' + subject + '.'
   );
   const label = tr(hasWhatsApp ? 'Enquire on WhatsApp' : 'Share enquiry on WhatsApp');
   link.title = label;
@@ -308,7 +314,8 @@ if (one('.hero-art')) {
   initFinder();
 }
 function resetChat() {
-  updateChat(products.get(params.get('product')));
+  const slug = params.get('product');
+  updateChat(products.get(slug) || irrigationProducts.get(slug));
 }
 resetChat();
 document.addEventListener('languagechange', resetChat);

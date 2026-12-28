@@ -64,6 +64,29 @@ if (motion.matches && 'IntersectionObserver' in window) {
     .forEach((item) => observer.observe(item));
 }
 
+const categories = one('.categories');
+if (categories) {
+  categories.hidden = false;
+  categories.addEventListener('click', (event) => {
+    const selected = event.target.closest('[data-filter]');
+    if (!selected) return;
+    const category = selected.dataset.filter;
+    categories.querySelectorAll('button').forEach((button) => {
+      button.setAttribute('aria-pressed', button === selected);
+    });
+    all('.cards article').forEach((card) => {
+      card.hidden = category !== 'all' && card.dataset.category !== category;
+    });
+    updateChat(
+      category === 'irrigation'
+        ? 'Irrigation fittings'
+        : category === 'appliances'
+          ? 'Stands & trolleys'
+          : null
+    );
+  });
+}
+
 const gallery = document.querySelector('.gallery');
 if (gallery?.showModal) {
   const image = gallery.querySelector('img');
@@ -80,7 +103,7 @@ if (gallery?.showModal) {
     current = (index + photos.length) % photos.length;
     const photo = photos[current];
     image.src = photo.href;
-    image.alt = tr(photo.dataset.description || photo.textContent);
+    image.alt = tr(photo.dataset.description || photo.querySelector('img')?.alt || photo.textContent);
     counter.textContent = current + 1 + ' / ' + photos.length;
   }
 
@@ -90,7 +113,9 @@ if (gallery?.showModal) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       photos = link.closest('figure').querySelectorAll('a');
-      detailLink.dataset.product = link.href.includes('trolley') ? 'bottom' : 'stand';
+      detailLink.hidden = !link.dataset.explorer;
+      detailLink.dataset.product = link.dataset.explorer || '';
+      gallery.querySelector('.gallery-controls').hidden = photos.length === 1;
       gallery.querySelector('h3').textContent = link.closest('article').querySelector('h3').textContent;
       showPhoto(0);
       gallery.showModal();
@@ -148,7 +173,9 @@ if (form) {
   const submit = form.querySelector('button');
   const statusLine = one('#status');
   const { name: customer, phone, message, access_key: key, kind, city, quantity } = form.elements;
-  const product = products.get(params.get('product'));
+  const slug = params.get('product');
+  const irrigation = irrigationProducts.has(slug);
+  const product = products.get(slug) || irrigationProducts.get(slug);
   const emailEnabled = key.value && !key.value.startsWith('[');
   const type = params.get('type');
   if (type === 'bulk' || type === 'dealer') kind.value = type;
@@ -159,8 +186,9 @@ if (form) {
     city.disabled = quantity.disabled = !trade;
     const subject = kind.selectedOptions[0].textContent;
     const item = product ? tr(product) : '';
-    form.elements.subject.value = ['Krishna', item, subject].filter(Boolean).join(' ');
-    const dimensions = ['width', 'depth']
+    const brand = irrigation || !product ? 'Aastha Irrigation Solutions' : 'Krishna';
+    form.elements.subject.value = [brand, item, subject].filter(Boolean).join(' ');
+    const dimensions = (irrigation ? [] : ['width', 'depth'])
       .map((k) => {
         const value = Number(params.get(k));
         if (value >= 0.1 && value <= 999)
