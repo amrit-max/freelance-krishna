@@ -1,0 +1,16 @@
+# Original photo uploads and design drafts
+/assets/WhatsApp Image *.jpeg
+/assets/sample-image-prompts.txt
+/assets/mascot.webp
+/assets/mascot-preview.webp
+/assets/mascot-small.webp
+/assets/hero-small.webp
+/assets/workshop.webp
+/assets/workshop-small.webp
+
+# Local settings and dependencies
+.env
+.env.local
+node_modules/
+Thumbs.db
+.DS_Store
