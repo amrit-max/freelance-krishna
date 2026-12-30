@@ -242,7 +242,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 .gallery-image {
   width: 100%;
   height: min(72dvh, 94dvh - 148px);
-  background: var(--paper);
+  background: white;
   object-fit: contain;
 }
 .gallery-header, .gallery-controls {

@@ -1,4 +1,6 @@
 const translations = new Map([
+  [business.address, 'प्लॉट नं. 59, शिवा नगर-2, रोड नं. 14, हरमाड़ा, सीकर रोड, जयपुर, राजस्थान 302013, भारत'],
+  ['Open in Google Maps', 'गूगल मैप्स में देखें'],
   ['Explore the details', 'उत्पाद के हिस्से देखें'],
   ['View 3 photos of the Outdoor AC Stand', 'आउटडोर एसी स्टैंड की 3 तस्वीरें देखें'],
   ['View 4 photos of the Washing Machine Trolley', 'वॉशिंग मशीन ट्रॉली की 4 तस्वीरें देखें'],

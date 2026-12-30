@@ -287,19 +287,28 @@ if (gallery?.showModal) {
   });
 }
 
+function showAddress() {
+  all('.address-link').forEach((link) => {
+    link.textContent = tr(business.address);
+    link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(business.address);
+    link.title = tr('Open in Google Maps');
+  });
+}
+showAddress();
+document.addEventListener('languagechange', showAddress);
+
 const form = document.querySelector('#enquiry');
 if (form) {
   const { address, phone: businessPhone, email } = business;
   const locationFields = [
-    one('#address'),
     one('.location a[href^="tel"]'),
     one('.location a[href^="mailto"]'),
   ];
-  [address, businessPhone, email].forEach((value, i) => {
+  [businessPhone, email].forEach((value, i) => {
     const field = locationFields[i];
     field.parentElement.hidden = !value;
     field.textContent = value;
-    if (i) field.href = (i === 1 ? 'tel:' : 'mailto:') + value;
+    field.href = (i === 0 ? 'tel:' : 'mailto:') + value;
   });
   one('.location address').hidden = !(address || businessPhone || email);
   if (address) {

@@ -166,7 +166,7 @@ function initDetails() {
     const [view, , , src, name, copy, x, y] = parts[i];
     const ac = view === 'stand';
     const slug = ac ? 'outdoor' : 'trolley';
-    full.src = 'assets/' + views[view][0] + '.webp';
+    full.src = 'assets/white/' + views[view][0] + '.webp';
     full.alt = tr(views[view][1]);
     host.classList.toggle('stand', ac);
     one('.flip').hidden = ac;
@@ -179,7 +179,7 @@ function initDetails() {
     all('[data-view]').forEach((b) =>
       b.setAttribute('aria-pressed', (b.dataset.view === 'stand') === ac)
     );
-    zoom.src = 'assets/' + (src.includes('-') ? '' : 'detail-') + src + '.webp';
+    zoom.src = 'assets/white/' + (src.includes('-') ? '' : 'detail-') + src + '.webp';
     zoom.alt = tr(name);
     zoom.style.transform = ac ? 'scale(2.7)' : 'none';
     zoom.style.objectPosition = ac ? x + '% ' + y + '%' : '50% 46%';
