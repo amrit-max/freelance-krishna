@@ -174,7 +174,7 @@ function initDetails() {
     pins.forEach((pin, n) => {
       pin.hidden = parts[n][0] !== view;
       pin.setAttribute('aria-pressed', i === n);
-      pin.setAttribute('aria-label', tr(parts[n][4]));
+      pin.setAttribute('aria-label', pin.textContent + '. ' + tr(parts[n][4]));
     });
     all('[data-view]').forEach((b) =>
       b.setAttribute('aria-pressed', (b.dataset.view === 'stand') === ac)

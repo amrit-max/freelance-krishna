@@ -203,6 +203,15 @@ if (categories) {
       }
     });
   });
+  // Give readers time to finish the expanded answer on the mobile carousel.
+  cards.querySelectorAll('.product-help').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (details.open && mobile.matches && motion.matches) {
+        paused = true;
+        syncPlayback();
+      }
+    });
+  });
   categories.hidden = false;
   categories.addEventListener('click', (event) => {
     const selected = event.target.closest('[data-filter]');
@@ -214,6 +223,7 @@ if (categories) {
     all('.cards article').forEach((card) => {
       card.hidden = category !== 'all' && card.dataset.category !== category;
     });
+    cards.querySelectorAll('.product-help[open]').forEach(details => { details.open = false; });
     cards.scrollLeft = 0;
     syncProducts();
     updateChat(

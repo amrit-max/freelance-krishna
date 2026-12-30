@@ -7,6 +7,7 @@ select {
 }
 .header-inner { gap:clamp(15px,2.3vw,38px); }
 .language {
+  display:inline-flex; align-items:center;
   order:1; color:var(--navy); background:transparent; min-height:44px;
   border:none; font:700 .93rem Inter,Arial,sans-serif; padding:5px;
 }
@@ -46,6 +47,10 @@ html { scroll-padding-bottom:82px; }
 }
 .footer-address svg,.location address svg { color:var(--orange); }
 .address-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.supplier-link {
+  display:inline-block; margin:14px 0 0 38px; font-size:.92rem; font-weight:650;
+  text-decoration:underline; text-underline-offset:4px;
+}
 .footer-actions { gap:16px 30px; font-weight:600; }
 .footer-actions a:hover { text-decoration:underline; text-underline-offset:5px; }
 .contact-art { display:grid; justify-items:start; gap:26px; }
@@ -88,7 +93,14 @@ html { scroll-padding-bottom:82px; }
 .card-copy { flex:1; justify-content:flex-start; }
 .card-copy .button { margin-top:auto; }
 .cards h3 { font-size:clamp(1.18rem,1.6vw,1.5rem); text-wrap:pretty; }
+.product-help summary { list-style:none; cursor:pointer; }
+.product-help summary::-webkit-details-marker { display:none; }
+.product-help h3::after { content:" ↗"; color:#ae490e; font:600 .78em Arial,sans-serif; white-space:pre; }
+.product-help[open] h3::after { content:" ↘"; }
+.product-help summary:hover h3 { text-decoration:underline; text-underline-offset:4px; }
 .cards p { margin:10px 0 20px; }
+.product-help strong { display:block; margin-bottom:4px; color:var(--navy); }
+.cards .product-help[open] + p { display:none; }
 .variants {
   display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 18px;
   font-size:.82rem; font-weight:650;
