@@ -91,7 +91,8 @@ function head(page, body) {
   const preloads = [];
   if (home) {
     preloads.push('<link rel="preload" as="image" href="assets/rooftop.webp" media="(max-width: 680px)" fetchpriority="high">');
-    preloads.push('<link rel="preload" as="image" href="assets/ac-mascot.webp" fetchpriority="high">');
+    const mascot = body.match(/<image id="ac-unit" href="([^"]+)"/)[1];
+    preloads.push(`<link rel="preload" as="image" href="${mascot}" fetchpriority="high">`);
   }
   preloads.push('<link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>');
   return `<!doctype html>
@@ -138,7 +139,7 @@ for (const page of pages) {
     if (!fs.existsSync(path.join(root,'assets',filename))) throw Error('Missing image '+filename);
   }
   // Exclude decorative artwork and avoid listing query variants as separate pages.
-  const imageTags = [...images].filter(f => !['ac-mascot.webp','hero.webp'].includes(f))
+  const imageTags = [...images].filter(f => !f.startsWith('ac-mascot') && f !== 'hero.webp')
     .map(f=>'    <image:image><image:loc>'+origin+'/assets/'+f+'</image:loc></image:image>');
   sitemap.push(['  <url>','    <loc>'+origin+page.path+'</loc>',...imageTags,'  </url>'].join('\n'));
   write(page.file, head(page, body) + body);

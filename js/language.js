@@ -5,7 +5,7 @@ const translations = new Map([
   ['Adjustable washing machine trolley with orange wheels and levelling feet', 'नारंगी पहियों और एडजस्ट होने वाले पैरों की वॉशिंग मशीन ट्रॉली'],
   ['Pair of triangular wall brackets with silver latch clamps', 'सिल्वर लैच क्लैंप के साथ दो तिकोने वॉल ब्रैकेट'],
   ['Two white metal AC brackets with the Krishna Iron Angle Bracket Set box', 'कृष्णा के डिब्बे के साथ दो सफ़ेद एसी ब्रैकेट'],
-  ['A smiling outdoor AC unit on a Krishna stand with orange sneakers gives a thumbs-up.', 'कृष्णा स्टैंड पर मुस्कुराता हुआ आउटडोर एसी शुभकामना देता है।'],
+  ['The smiling Krishna AC mascot in orange sneakers gives a thumbs-up on two white tapered wall brackets.', 'नारंगी जूते पहने कृष्णा एसी का मुस्कुराता शुभंकर दो सफ़ेद वॉल ब्रैकेट पर अंगूठा दिखा रहा है।'],
   ['Illustration of an outdoor AC unit and two wall brackets', 'आउटडोर एसी यूनिट और दो वॉल ब्रैकेट का चित्र'],
   ['Width and depth measurement diagram', 'चौड़ाई और गहराई नापने का चित्र'],
   ['Krishna brackets and packaging', 'कृष्णा के ब्रैकेट और पैकिंग'],

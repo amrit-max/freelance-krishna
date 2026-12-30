@@ -57,7 +57,8 @@ function initMascot() {
   }
   stop();
   preference.addEventListener('change', stop);
-  one('.motion-control').addEventListener('click', () => queueMicrotask(stop));
+  // Read the paused state after main.js has handled the same click.
+  one('.motion-control').addEventListener('click', () => requestAnimationFrame(stop));
   fan.addEventListener('click', () => {
     if (!ready()) return;
     clearTimeout(timer);
