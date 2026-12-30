@@ -6,7 +6,7 @@ const translations = new Map([
   ['Pair of triangular wall brackets with silver latch clamps', 'सिल्वर लैच क्लैंप के साथ दो तिकोने वॉल ब्रैकेट'],
   ['Two white metal AC brackets with the Krishna Iron Angle Bracket Set box', 'कृष्णा के डिब्बे के साथ दो सफ़ेद एसी ब्रैकेट'],
   ['The smiling Krishna AC mascot in orange sneakers gives a thumbs-up on two white tapered wall brackets.', 'नारंगी जूते पहने कृष्णा एसी का मुस्कुराता शुभंकर दो सफ़ेद वॉल ब्रैकेट पर अंगूठा दिखा रहा है।'],
-  ['Illustration of an outdoor AC unit and two wall brackets', 'आउटडोर एसी यूनिट और दो वॉल ब्रैकेट का चित्र'],
+  ['Outdoor AC unit mounted on two white tapered wall brackets', 'दो सफ़ेद वॉल ब्रैकेट पर लगी आउटडोर एसी यूनिट'],
   ['Width and depth measurement diagram', 'चौड़ाई और गहराई नापने का चित्र'],
   ['Krishna brackets and packaging', 'कृष्णा के ब्रैकेट और पैकिंग'],
   ['Two L-shaped brackets showing the mounting holes and bolts', 'दो एल आकार के ब्रैकेट में छेद और बोल्ट'],

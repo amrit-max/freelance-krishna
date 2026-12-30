@@ -35,8 +35,8 @@ const pages = [
     file: 'contact.html', path: '/contact',
     title: 'Contact Aastha Irrigation Solutions | Harmada, Jaipur',
     description: 'Find Aastha Irrigation Solutions on Sikar Road, Harmada, Jaipur 302013. Ask about product sizes, dealer terms, bulk pricing and customised packaging.',
-    image: 'ac-mascot',
-    alt: 'Krishna outdoor AC mascot on a steel stand'
+    image: 'ac-mascot-white-stand',
+    alt: 'Krishna outdoor AC mascot on two white tapered wall brackets'
   }
 ];
 
@@ -139,7 +139,7 @@ for (const page of pages) {
     if (!fs.existsSync(path.join(root,'assets',filename))) throw Error('Missing image '+filename);
   }
   // Exclude decorative artwork and avoid listing query variants as separate pages.
-  const imageTags = [...images].filter(f => !f.startsWith('ac-mascot') && f !== 'hero.webp')
+  const imageTags = [...images].filter(f => !f.startsWith('ac-mascot') && !f.startsWith('ac-assembly'))
     .map(f=>'    <image:image><image:loc>'+origin+'/assets/'+f+'</image:loc></image:image>');
   sitemap.push(['  <url>','    <loc>'+origin+page.path+'</loc>',...imageTags,'  </url>'].join('\n'));
   write(page.file, head(page, body) + body);
