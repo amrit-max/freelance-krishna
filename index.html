@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/rooftop.webp" media="(max-width: 680px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/ac-mascot-white-stand.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/ac-mascot-krishna.webp" fetchpriority="high">
   <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/experience.css">
@@ -61,11 +61,13 @@
         ],
         "logo": "https://gleeful-blancmange-831ff8.netlify.app/assets/krishna-logo.webp",
         "telephone": "+917357988965",
+        "email": "aasthairrigationsolutions@gmail.com",
         "description": "Aastha Irrigation Solutions manufactures Krishna AC stands, washing machine trolleys, irrigation clamps and sprinkler fittings in Jaipur",
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "Sales",
           "telephone": "+917357988965",
+          "email": "aasthairrigationsolutions@gmail.com",
           "url": "https://gleeful-blancmange-831ff8.netlify.app/contact#enquiry"
         }
       },
@@ -187,7 +189,13 @@
             <circle cx="24" cy="24" r="5"/>
           </svg>
           <p class="eyebrow">Manufacturer in Jaipur</p>
-          <h1 id="brand">KRISHNA <span class="tagline">AC stands, washing machine trolleys and irrigation fittings</span></h1>
+          <h1 id="brand">
+            <span class="brand-name">Krishna</span>
+            <img class="wordmark" src="assets/krishna-wordmark.webp" srcset="assets/small/krishna-wordmark.webp 600w, assets/krishna-wordmark.webp 1170w"
+                 sizes="(max-width:680px) min(78vw, 360px), (max-width:1440px) 38vw, 536px"
+                 width="1170" height="390" fetchpriority="high" alt="">
+            <span class="tagline">AC stands, washing machine trolleys and irrigation fittings</span>
+          </h1>
           <div class="hero-actions">
             <a class="button primary" href="#products">View Products <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
             <a class="text-link" href="#finder">Find my stand <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
@@ -197,7 +205,7 @@
           <svg class="mascot" role="img" aria-labelledby="mascot-title" viewBox="0 0 1430 1100" width="1430" height="1100">
             <title id="mascot-title">The smiling Krishna AC mascot in orange sneakers gives a thumbs-up on two white tapered wall brackets.</title>
             <defs>
-              <image id="ac-unit" href="assets/ac-mascot-white-stand.webp" width="1430" height="1100"/>
+              <image id="ac-unit" href="assets/ac-mascot-krishna.webp" width="1430" height="1100"/>
               <clipPath id="body"><path d="M270 0H1430V1100H0V560H270Z"/></clipPath>
               <clipPath id="arm"><path d="M0 90H268V550H0Z"/></clipPath>
               <linearGradient id="lid" x2="0%" y2="100%">
@@ -650,6 +658,10 @@
       <address class="footer-address">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <a class="address-link" href="contact.html#location" target="_blank" rel="noopener noreferrer">Plot No. 59, Shiva Nagar-2, Road No. 14, Harmada, Sikar Road, Jaipur, Rajasthan 302013, India</a>
+        <a class="email-link" href="mailto:aasthairrigationsolutions@gmail.com">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          <span>aasthairrigationsolutions@gmail.com</span>
+        </a>
       </address>
       <div class="footer-actions">
         <a href="contact.html?type=dealer#enquiry">Dealer enquiries</a>

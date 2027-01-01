@@ -314,12 +314,8 @@ document.addEventListener('languagechange', showAddress);
 
 const form = document.querySelector('#enquiry');
 if (form) {
-  const { address, email } = business;
-  const emailLink = one('.location a[href^="mailto"]');
-  emailLink.parentElement.hidden = !email;
-  emailLink.textContent = email;
-  emailLink.href = 'mailto:' + email;
-  one('.location address').hidden = !(address || email);
+  const { address } = business;
+  one('.location address').hidden = !address;
   if (address) {
     const map = one('.map iframe');
     map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';

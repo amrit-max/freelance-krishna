@@ -141,10 +141,19 @@ nav a[aria-current]::after, nav a:hover::after { background: var(--orange); }
   height: 3px;
   background: var(--orange);
 }
-.hero h1 {
-  margin: 21px 0 0 -.018em;
-  font-size: min(10.6vw, 9.55rem);
-  line-height: 1.04;
+.hero h1 { margin-top: 16px; }
+.brand-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wordmark {
+  width: 94%;
+  max-width: 536px;
+  margin-left: -1.4%;
 }
 .tagline {
   display: block;
@@ -498,7 +507,7 @@ form .button { margin-top: 26px; }
   }
   .eyebrow { gap: 10px; font-size: .69rem; }
   .eyebrow::before, .products h2::before, .products h2::after { width: 26px; }
-  .hero h1 { font-size: min(21vw, 6rem); }
+  .wordmark { width: min(78vw, 360px); margin-inline: auto; }
   .tagline { font-size: clamp(1.02rem, 4.6vw, 1.45rem); text-wrap: balance; }
   .hero-copy .button { margin-top: 24px; border-radius: 28px; padding-inline: 26px; }
   .hero-copy .button:hover { background: white; color: var(--navy); }

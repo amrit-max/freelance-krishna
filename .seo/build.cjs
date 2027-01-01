@@ -35,7 +35,7 @@ const pages = [
     file: 'contact.html', path: '/contact',
     title: 'Contact Aastha Irrigation Solutions | Harmada, Jaipur',
     description: 'Find Aastha Irrigation Solutions on Sikar Road, Harmada, Jaipur 302013. Ask about product sizes, dealer terms, bulk pricing and customised packaging.',
-    image: 'ac-mascot-white-stand',
+    image: 'ac-mascot-krishna',
     alt: 'Krishna outdoor AC mascot on two white tapered wall brackets'
   }
 ];
@@ -52,9 +52,9 @@ const publisher = {
   brand: {'@type':'Brand', name:'Krishna'},
   image: [img('white/krishna-bracket-set'),img('trolley-studio'),img('white/irrigation-clamp')],
   logo: origin + '/assets/krishna-logo.webp',
-  telephone: business.phone,
+  telephone: business.phone, email: business.email,
   description: pages[0].description.split('. ')[0],
-  contactPoint: {'@type':'ContactPoint', contactType:'Sales', telephone:business.phone, url:origin + '/contact#enquiry'}
+  contactPoint: {'@type':'ContactPoint', contactType:'Sales', telephone:business.phone, email:business.email, url:origin + '/contact#enquiry'}
 };
 const site = {'@type':'WebSite', ...id('website'), name, url:origin + '/', inLanguage:['en','hi'], publisher:id('business')};
 
@@ -144,13 +144,15 @@ for (const page of pages) {
   const body = source.slice(start)
     .replace(/href="https:\/\/wa\.me\/\d*"/g, 'href="https://wa.me/' + business.whatsapp + '"')
     .replace(/href="tel:[^"]*"/g, 'href="tel:' + business.phone + '"')
+    .replace(/href="mailto:[^"]*"/g, 'href="mailto:' + business.email + '"')
+    .replace(/(<a class="email-link"[^]*?<span>)[^<]*/g, '$1' + escape(business.email))
     .replace(/(<a class="call-link"[^]*?<span>)[^<]*/, '$1' + business.phoneLabel);
   const images = new Set([...body.matchAll(/(?:src|href)="assets\/([^"]+\.webp)"/g)].map(m=>m[1]));
   for (const filename of images) {
     if (!fs.existsSync(path.join(root,'assets',filename))) throw Error('Missing image '+filename);
   }
   // Exclude decorative artwork and avoid listing query variants as separate pages.
-  const imageTags = [...images].filter(f => f !== 'krishna-logo.webp' && !f.startsWith('ac-mascot') && !f.startsWith('ac-assembly'))
+  const imageTags = [...images].filter(f => !['krishna-logo.webp','krishna-wordmark.webp'].includes(f) && !f.startsWith('ac-mascot') && !f.startsWith('ac-assembly'))
     .map(f=>'    <image:image><image:loc>'+origin+'/assets/'+f+'</image:loc></image:image>');
   sitemap.push(['  <url>','    <loc>'+origin+page.path+'</loc>',...imageTags,'  </url>'].join('\n'));
   write(page.file, head(page, body) + body);

@@ -68,7 +68,16 @@ html { scroll-padding-bottom:82px; }
   display:inline-flex; align-items:center; gap:10px; margin-top:8px;
   min-height:44px; font-weight:750; font-size:1.15rem;
 }
-.call-link svg { color:var(--orange); }
+.email-link {
+  display:flex; width:fit-content; max-width:100%; align-items:center; gap:10px;
+  min-height:44px; font-size:.96rem; font-weight:600; overflow-wrap:anywhere;
+}
+.footer-address .email-link { grid-column:1/-1; gap:12px; font-size:inherit; }
+.email-link:hover span { text-decoration:underline; text-underline-offset:4px; }
+.call-link svg, .email-link svg { color:var(--orange); }
+@media(max-width:405px) {
+  .email-link, .footer-address .email-link { font-size:clamp(.78rem,3.8vw,.92rem); gap:7px; }
+}
 .call-link:hover span { text-decoration:underline; text-underline-offset:4px; }
 .dealer-actions { margin-top:24px; gap:16px 25px; }
 .factory {
