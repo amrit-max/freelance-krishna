@@ -41,7 +41,7 @@ nav { gap:clamp(14px,2.2vw,36px); }
 .gallery-image { height:clamp(110px, 94dvh - 203px, 70dvh); }
 html { scroll-padding-bottom:82px; }
 .footer-inner { padding-right:42px; }
-.social-links { display:flex; gap:10px; margin-top:16px; }
+.social-links { display:flex; gap:10px; width:fit-content; margin:14px auto 0; }
 .social-links a {
   display:grid; place-items:center; width:44px; height:44px;
   border:1px solid #ffffff59; border-radius:50%;
@@ -64,7 +64,12 @@ html { scroll-padding-bottom:82px; }
 .contact-art { display:grid; justify-items:start; gap:26px; }
 .contact-art img { width:min(84%,360px); }
 .location address { margin-top:30px; }
-#delivery-note { font-size:.82rem; margin-top:14px; color:var(--body); }
+.call-link {
+  display:inline-flex; align-items:center; gap:10px; margin-top:8px;
+  min-height:44px; font-weight:750; font-size:1.15rem;
+}
+.call-link svg { color:var(--orange); }
+.call-link:hover span { text-decoration:underline; text-underline-offset:4px; }
 .dealer-actions { margin-top:24px; gap:16px 25px; }
 .factory {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(7px,1vw,14px);
@@ -115,7 +120,13 @@ html { scroll-padding-bottom:82px; }
 .range-heading .categories button { font-size:.88rem; padding:10px 14px; }
 .gallery:has(.gallery-controls[hidden]) .gallery-image { height:clamp(110px, 94dvh - 88px, 68dvh); }
 .products h2::after { display:none; }
-.cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(15px,1.5vw,24px); }
+.cards { gap:clamp(15px,1.5vw,24px); }
+@media (min-width:1121px) {
+  /* Keep the three appliance products and the four fittings in separate rows. */
+  .cards { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .cards article[data-category="appliances"] { grid-column:span 4; }
+  .cards article[data-category="irrigation"] { grid-column:span 3; }
+}
 .cards article {
   display:flex; flex-direction:column; padding:clamp(16px,1.6vw,25px);
   gap:18px; border-radius:16px; align-items:stretch;
@@ -265,8 +276,10 @@ html { scroll-padding-bottom:82px; }
   .explore-body { gap:4%; }
   .whole { width:min(100%,290px); }
 }
+@media(max-width:870px) {
+  .identity span { display:none; }
+}
 @media(min-width:681px) and (max-width:870px){
-  .identity { max-width:205px; }
   nav a { font-size:.84rem; white-space:nowrap; }
   nav { gap:12px; }
   .language { padding-inline:0; }
@@ -363,7 +376,7 @@ html { scroll-padding-bottom:82px; }
 }
 @media(max-width:405px){
   .header-inner { gap:6px; }
-  .identity { max-width:190px; }
+  .identity img { width:116px; }
   .hero-actions { flex-direction:column; gap:5px; }
   .hero-copy { padding-bottom:23px; }
   .part-controls { gap:4px; }

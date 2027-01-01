@@ -1,8 +1,9 @@
-// Replace the dummy number with the full international number (digits only).
-// Until then, WhatsApp lets the visitor choose a recipient.
+// Calls and WhatsApp enquiries go to the same Jaipur sales number.
+const salesNumber = '+91 73579 88965';
 const business = {
-  whatsapp: '910000000000',
-  phone: '',
+  phone: salesNumber.replaceAll(' ', ''),
+  phoneLabel: salesNumber,
+  whatsapp: salesNumber.replace(/\D/g, ''),
   email: '',
   address: 'Plot No. 59, Shiva Nagar-2, Road No. 14, Harmada, Sikar Road, Jaipur, Rajasthan 302013, India',
 };

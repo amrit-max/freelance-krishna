@@ -314,18 +314,12 @@ document.addEventListener('languagechange', showAddress);
 
 const form = document.querySelector('#enquiry');
 if (form) {
-  const { address, phone: businessPhone, email } = business;
-  const locationFields = [
-    one('.location a[href^="tel"]'),
-    one('.location a[href^="mailto"]'),
-  ];
-  [businessPhone, email].forEach((value, i) => {
-    const field = locationFields[i];
-    field.parentElement.hidden = !value;
-    field.textContent = value;
-    field.href = (i === 0 ? 'tel:' : 'mailto:') + value;
-  });
-  one('.location address').hidden = !(address || businessPhone || email);
+  const { address, email } = business;
+  const emailLink = one('.location a[href^="mailto"]');
+  emailLink.parentElement.hidden = !email;
+  emailLink.textContent = email;
+  emailLink.href = 'mailto:' + email;
+  one('.location address').hidden = !(address || email);
   if (address) {
     const map = one('.map iframe');
     map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';
@@ -377,7 +371,6 @@ if (form) {
     lastPrefill = template;
     if (!emailEnabled) {
       submit.firstChild.nodeValue = tr('Continue to WhatsApp') + ' ';
-      one('#delivery-note').hidden = hasWhatsApp;
     }
   }
   configure();

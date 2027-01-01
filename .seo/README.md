@@ -8,7 +8,7 @@ Run `node .seo/build.cjs` after updating the content or domain. This refreshes b
 
 ## Before launch
 
-- Confirm a business-owned phone number and WhatsApp destination in `js/settings.js`. The existing dummy number opens a contact picker. The IndiaMART listing has a supplier contact route and is linked from the contact page. Confirm the physical map pin, regular business hours and delivery terms with the owner before adding them to the business markup.
+- Calls and WhatsApp use the same sales number in `js/settings.js`. After changing it, run `node .seo/build.cjs` to refresh the static links and structured data. The IndiaMART listing has a supplier contact route and is linked from the contact page. Confirm the physical map pin, regular business hours and delivery terms with the owner before adding them to the business markup.
 - Check the details for AC stand sizes 19, 24 and 36. Units, certified weight limits, prices, delivery areas and genuine reviews would all help buyers. Publish only details the manufacturer confirms. The implementation deliberately omits unverified ratings, offers and prices. [Product snippet requirements](https://developers.google.com/search/docs/appearance/structured-data/product-snippet)
 - The [IndiaMART company profile](https://www.indiamart.com/aastha-irrigation-solutions/aboutus.html) supports the Jaipur location and manufacturing, wholesale and retail activities. The full street address comes from the supplied business label.
 

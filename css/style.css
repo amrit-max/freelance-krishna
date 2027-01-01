@@ -99,7 +99,8 @@ button:disabled { cursor: wait; }
   font-weight: 800;
   letter-spacing: -.045em;
 }
-.identity img { width: 45px; }
+.identity img { width: 148px; }
+.identity span { border-left: 1px solid var(--line); padding-left: 18px; }
 nav { margin-left: auto; gap: clamp(28px, 3vw, 46px); }
 nav a {
   position: relative;
@@ -279,7 +280,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 }
 .cards h3 { text-wrap: balance; }
 .cards h3 { font-size: clamp(1.25rem, 1.72vw, 1.56rem); line-height: 1.22; letter-spacing: -.04em; }
-.cards p, .about p, .contact-intro > p:last-child {
+.cards p, .about p, .contact-intro > p:last-of-type {
   color: var(--body);
   margin: 14px 0 22px;
 }
@@ -315,7 +316,7 @@ body:has(.gallery[open]) { overflow: hidden; }
   padding-block: clamp(46px, 5vw, 76px);
 }
 .contact h1 { font-size: clamp(3.4rem, 5.6vw, 5rem); margin-top: 16px; }
-.contact-intro > p:last-child { margin-bottom: 4px; max-width: 42ch; font-size: 1.06rem; }
+.contact-intro > p:last-of-type { margin-bottom: 4px; max-width: 42ch; font-size: 1.06rem; }
 .location address { display: grid; gap: 14px; font-weight: 600; }
 .location address div { display: flex; gap: 16px; align-items: center; }
 .map {
@@ -360,7 +361,13 @@ form .button { margin-top: 26px; }
 .site-footer { background: var(--navy); color: white; }
 .footer-inner, .footer-inner address { display: flex; align-items: center; gap: 34px; }
 .footer-inner { padding-block: 44px; justify-content: space-between; font-size: .92rem; }
-.footer-brand { font: 400 2rem/1.2 Anton, sans-serif; text-transform: uppercase; margin-bottom: 6px; }
+.footer-brand {
+  display: block;
+  width: 174px;
+  padding: 4px;
+  border-radius: 8px;
+  background: white;
+}
 .footer-inner address { flex-wrap: wrap; justify-content: flex-end; max-width: 65%; }
 
 @media (max-width: 1200px) {
@@ -397,7 +404,7 @@ form .button { margin-top: 26px; }
   .site-header { position: relative; z-index: 3; background: white; }
   .header-inner { min-height: 68px; gap: 10px; }
   .identity { gap: 8px; font-size: 1rem; }
-  .identity img { width: 34px; }
+  .identity img { width: 124px; }
   nav { gap: 18px; }
   nav a { font-size: .87rem; }
   .menu-toggle:not([hidden]) {
@@ -506,7 +513,7 @@ form .button { margin-top: 26px; }
   .about-inner { gap: 26px; padding-block: 36px; }
 
   .contact-inner { max-width: 500px; padding-block: 34px; gap: 26px; }
-  .contact-intro > p:last-child { font-size: 1rem; }
+  .contact-intro > p:last-of-type { font-size: 1rem; }
   form { grid-area: auto; padding: 24px 20px; }
   form h2 { font-size: 1.48rem; }
   form .button { width: 100%; }
@@ -586,9 +593,9 @@ form .button { margin-top: 26px; }
   .joint { animation: tighten .85s var(--ease) .1s backwards; }
   .hero-copy::before { animation: trace .7s var(--ease) .28s backwards; }
   .eyebrow::before, .hero-copy .eyebrow::after { animation: draw .6s var(--ease) .12s backwards; }
-  h1, .tagline, .hero-copy .button, .contact-intro > p:last-child,
+  h1, .tagline, .hero-copy .button, .contact-intro > p:last-of-type,
   form, .arriving { animation: rise .62s var(--ease) backwards; }
-  .tagline, .contact-intro > p:last-child, form { animation-delay: .09s; }
+  .tagline, .contact-intro > p:last-of-type, form { animation-delay: .09s; }
   .hero-copy .button { animation-delay: .18s; }
   .hero-copy .arrow { animation: nudge .62s ease-in-out .85s 2; }
   .arriving:nth-child(2) { animation-delay: .08s; }

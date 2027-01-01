@@ -51,9 +51,10 @@ const publisher = {
   ],
   brand: {'@type':'Brand', name:'Krishna'},
   image: [img('white/krishna-bracket-set'),img('trolley-studio'),img('white/irrigation-clamp')],
-  logo: origin + '/assets/mark.svg',
+  logo: origin + '/assets/krishna-logo.webp',
+  telephone: business.phone,
   description: pages[0].description.split('. ')[0],
-  contactPoint: {'@type':'ContactPoint', contactType:'Sales', url:origin + '/contact#enquiry'}
+  contactPoint: {'@type':'ContactPoint', contactType:'Sales', telephone:business.phone, url:origin + '/contact#enquiry'}
 };
 const site = {'@type':'WebSite', ...id('website'), name, url:origin + '/', inLanguage:['en','hi'], publisher:id('business')};
 
@@ -117,7 +118,9 @@ function head(page, body) {
   <meta property="og:image" content="${image}">
   <meta property="og:image:alt" content="${escape(page.alt)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   ${preloads.join('\n  ')}
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/experience.css">
@@ -137,13 +140,17 @@ for (const page of pages) {
   const source = read(page.file);
   const start = source.indexOf('<body>');
   if (start === -1) throw Error('Missing body in '+page.file);
-  const body = source.slice(start);
+  // Keep these links usable before scripts load and in search results.
+  const body = source.slice(start)
+    .replace(/href="https:\/\/wa\.me\/\d*"/g, 'href="https://wa.me/' + business.whatsapp + '"')
+    .replace(/href="tel:[^"]*"/g, 'href="tel:' + business.phone + '"')
+    .replace(/(<a class="call-link"[^]*?<span>)[^<]*/, '$1' + business.phoneLabel);
   const images = new Set([...body.matchAll(/(?:src|href)="assets\/([^"]+\.webp)"/g)].map(m=>m[1]));
   for (const filename of images) {
     if (!fs.existsSync(path.join(root,'assets',filename))) throw Error('Missing image '+filename);
   }
   // Exclude decorative artwork and avoid listing query variants as separate pages.
-  const imageTags = [...images].filter(f => !f.startsWith('ac-mascot') && !f.startsWith('ac-assembly'))
+  const imageTags = [...images].filter(f => f !== 'krishna-logo.webp' && !f.startsWith('ac-mascot') && !f.startsWith('ac-assembly'))
     .map(f=>'    <image:image><image:loc>'+origin+'/assets/'+f+'</image:loc></image:image>');
   sitemap.push(['  <url>','    <loc>'+origin+page.path+'</loc>',...imageTags,'  </url>'].join('\n'));
   write(page.file, head(page, body) + body);

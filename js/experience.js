@@ -5,7 +5,6 @@ const products = new Map([
   ['outdoor', 'Outdoor AC Stand'],
   ['trolley', 'Washing Machine Trolley'],
   ['floor', 'Floor AC Stand'],
-  ['latch-clamp', 'Latch Clamp AC Stand'],
 ]);
 const irrigationProducts = new Map([
   ['irrigation-clamp', 'Irrigation Clamp'],
@@ -14,7 +13,6 @@ const irrigationProducts = new Map([
   ['clamp-63', 'Clamp 63'],
 ]);
 const params = new URLSearchParams(location.search);
-const hasWhatsApp = business.whatsapp !== '910000000000' && /^[1-9]\d{7,14}$/.test(business.whatsapp);
 
 function enquiryProduct(slug, variant) {
   const product = products.get(slug) || irrigationProducts.get(slug);
@@ -28,8 +26,7 @@ function enquiryProduct(slug, variant) {
 }
 
 function whatsappLink(text) {
-  const recipient = hasWhatsApp ? business.whatsapp : '';
-  return 'https://wa.me/' + recipient + '?text=' + encodeURIComponent(text);
+  return 'https://wa.me/' + business.whatsapp + '?text=' + encodeURIComponent(text);
 }
 let chatProduct;
 function updateChat(product, variant) {
@@ -42,7 +39,7 @@ function updateChat(product, variant) {
       ? 'नमस्ते, मुझे ' + subject + ' की जानकारी चाहिए।'
       : 'Hello, I would like to know more about ' + subject + '.'
   );
-  const label = tr(hasWhatsApp ? 'Enquire on WhatsApp' : 'Share enquiry on WhatsApp');
+  const label = tr('Enquire on WhatsApp');
   link.title = label;
   link.setAttribute('aria-label', label);
 }
