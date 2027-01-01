@@ -255,17 +255,22 @@ if (gallery?.showModal) {
     counter.textContent = current + 1 + ' / ' + photos.length;
   }
 
-  document.querySelectorAll('.photo-link').forEach((link) => {
+  document.querySelectorAll('.photo-link, .factory-photo').forEach((link) => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      photos = link.closest('figure').querySelectorAll('a');
+      const figure = link.closest('figure');
+      photos = Array.from(figure.querySelectorAll('a'));
       detailLink.hidden = !link.dataset.explorer;
       detailLink.dataset.product = link.dataset.explorer || '';
       gallery.querySelector('.gallery-controls').hidden = photos.length === 1;
-      gallery.querySelector('h3').textContent = link.closest('article').querySelector('h3').textContent;
-      showPhoto(0);
+      const factory = figure.classList.contains('factory');
+      gallery.classList.toggle('factory-gallery', factory);
+      gallery.querySelector('h3').textContent = factory
+        ? figure.getAttribute('aria-label')
+        : link.closest('article').querySelector('h3').textContent;
+      showPhoto(photos.indexOf(link));
       gallery.showModal();
     });
   });

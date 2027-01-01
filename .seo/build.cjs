@@ -44,7 +44,11 @@ const img = file => origin + '/assets/' + file + '.webp';
 const id = key => ({'@id': origin + '/#' + key});
 const publisher = {
   '@type': 'LocalBusiness', ...id('business'), name, url: origin + '/',
-  address: postal, sameAs: [profile],
+  address: postal, sameAs: [
+    profile,
+    'https://youtube.com/@aasthairrigationsolutions',
+    'https://www.instagram.com/aasthairrigationsolutions/'
+  ],
   brand: {'@type':'Brand', name:'Krishna'},
   image: [img('white/krishna-bracket-set'),img('trolley-studio'),img('white/irrigation-clamp')],
   logo: origin + '/assets/mark.svg',

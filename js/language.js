@@ -1,4 +1,5 @@
 const translations = new Map([
+  ['Follow us', 'हमें फ़ॉलो करें'],
   [business.address,
     'प्लॉट नं. 59, शिवा नगर-2, रोड नं. 14, हरमाड़ा, सीकर रोड, जयपुर, राजस्थान 302013, भारत'],
   ['Krishna outdoor AC stand with two white wall brackets', 'कृष्णा आउटडोर एसी स्टैंड के दो सफ़ेद वॉल ब्रैकेट'],
@@ -19,7 +20,11 @@ const translations = new Map([
   ['Open in Google Maps', 'गूगल मैप्स में देखें'],
   ['View our IndiaMART profile', 'इंडियामार्ट पर हमारी प्रोफ़ाइल देखें'],
   ['Explore the details', 'उत्पाद के हिस्से देखें'],
-  ['View 3 photos of the Outdoor AC Stand', 'आउटडोर एसी स्टैंड की 3 तस्वीरें देखें'],
+  ['View 4 photos of the Outdoor AC Stand', 'आउटडोर एसी स्टैंड की 4 तस्वीरें देखें'],
+  ['Inside our Jaipur factory', 'हमारी जयपुर फैक्ट्री के अंदर'],
+  ['Powder coating tapered AC stand brackets in the spray booth', 'स्प्रे बूथ में एसी स्टैंड के ब्रैकेट पर पाउडर कोटिंग'],
+  ['Metal presses and stacked parts on the factory floor in Harmada', 'हरमाड़ा की फैक्ट्री में मेटल प्रेस और पुर्ज़े'],
+  ['AC stand brackets and boxed sets in the packing area', 'पैकिंग के लिए रखे एसी स्टैंड के ब्रैकेट और डिब्बों में पैक किए गए सेट'],
   ['View 4 photos of the Washing Machine Trolley', 'वॉशिंग मशीन ट्रॉली की 4 तस्वीरें देखें'],
   ['Send Enquiry about the Outdoor AC Stand', 'आउटडोर एसी स्टैंड के बारे में पूछताछ करें'],
   ['Send Enquiry about the Washing Machine Trolley', 'वॉशिंग मशीन ट्रॉली के बारे में पूछताछ करें'],
