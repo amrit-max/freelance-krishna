@@ -142,11 +142,11 @@ for (const page of pages) {
   if (start === -1) throw Error('Missing body in '+page.file);
   // Keep these links usable before scripts load and in search results.
   const body = source.slice(start)
-    .replace(/href="https:\/\/wa\.me\/\d*"/g, 'href="https://wa.me/' + business.whatsapp + '"')
+    .replace(/<a class="whatsapp" href="https:\/\/wa\.me\/\d*"/g, '<a class="whatsapp" href="https://wa.me/' + business.whatsapp + '"')
     .replace(/href="tel:[^"]*"/g, 'href="tel:' + business.phone + '"')
     .replace(/href="mailto:[^"]*"/g, 'href="mailto:' + business.email + '"')
     .replace(/(<a class="email-link"[^]*?<span>)[^<]*/g, '$1' + escape(business.email))
-    .replace(/(<a class="call-link"[^]*?<span>)[^<]*/, '$1' + business.phoneLabel);
+    .replace(/(<a class="call-link"[^]*?<span>)[^<]*/g, '$1' + business.phoneLabel);
   const images = new Set([...body.matchAll(/(?:src|href)="assets\/([^"]+\.webp)"/g)].map(m=>m[1]));
   for (const filename of images) {
     if (!fs.existsSync(path.join(root,'assets',filename))) throw Error('Missing image '+filename);
