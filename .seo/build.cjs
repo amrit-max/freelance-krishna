@@ -27,7 +27,7 @@ const pages = [
   {
     file: 'index.html', path: '/',
     title: 'Aastha Irrigation Solutions | AC Stands & Fittings in Jaipur',
-    description: 'Aastha Irrigation Solutions manufactures Krishna AC stands, washing machine trolleys, irrigation clamps and sprinkler fittings in Jaipur. Request a bulk quote.',
+    description: 'Aastha Irrigation Solutions makes Krishna AC stands, washing machine trolleys, sprinkler clamps, fittings and metal hardware in Jaipur. Request a bulk quote.',
     image: 'white/krishna-bracket-set',
     alt: 'Two white metal AC brackets with the Krishna Iron Angle Bracket Set box'
   },
@@ -50,11 +50,11 @@ const publisher = {
     'https://www.instagram.com/aasthairrigationsolutions/'
   ],
   brand: {'@type':'Brand', name:'Krishna'},
-  image: [img('white/krishna-bracket-set'),img('trolley-studio'),img('white/irrigation-clamp')],
+  image: [img('white/krishna-bracket-set'),img('trolley-studio'),img('white/sprinkler-foot-button')],
   logo: origin + '/assets/krishna-logo.webp',
   telephone: business.phone, email: business.email,
   description: pages[0].description.split('. ')[0],
-  contactPoint: {'@type':'ContactPoint', contactType:'Sales', telephone:business.phone, email:business.email, url:origin + '/contact#enquiry'}
+  contactPoint: {'@type':'ContactPoint', contactType:'Sales', telephone:'+' + business.whatsapp, email:business.email, url:origin + '/contact#enquiry'}
 };
 const site = {'@type':'WebSite', ...id('website'), name, url:origin + '/', inLanguage:['en','hi'], publisher:id('business')};
 
@@ -143,10 +143,12 @@ for (const page of pages) {
   // Keep these links usable before scripts load and in search results.
   const body = source.slice(start)
     .replace(/<a class="whatsapp" href="https:\/\/wa\.me\/\d*"/g, '<a class="whatsapp" href="https://wa.me/' + business.whatsapp + '"')
-    .replace(/href="tel:[^"]*"/g, 'href="tel:' + business.phone + '"')
+    .replace(/(<a class="call-link"( data-whatsapp)? href="tel:)[^"]*("[^>]*>[^]*?<span>)[^<]*/g,
+      (_, start, whatsapp, icon) => whatsapp
+        ? start + '+' + business.whatsapp + icon + business.whatsappLabel
+        : start + business.phone + icon + business.phoneLabel)
     .replace(/href="mailto:[^"]*"/g, 'href="mailto:' + business.email + '"')
-    .replace(/(<a class="email-link"[^]*?<span>)[^<]*/g, '$1' + escape(business.email))
-    .replace(/(<a class="call-link"[^]*?<span>)[^<]*/g, '$1' + business.phoneLabel);
+    .replace(/(<a class="email-link"[^]*?<span>)[^<]*/g, '$1' + escape(business.email));
   const images = new Set([...body.matchAll(/(?:src|href)="assets\/([^"]+\.webp)"/g)].map(m=>m[1]));
   for (const filename of images) {
     if (!fs.existsSync(path.join(root,'assets',filename))) throw Error('Missing image '+filename);

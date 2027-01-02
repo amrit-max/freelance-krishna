@@ -7,21 +7,28 @@ const products = new Map([
   ['floor', 'Floor AC Stand'],
 ]);
 const irrigationProducts = new Map([
-  ['irrigation-clamp', 'Irrigation Clamp'],
-  ['sprinkler-foot-top', 'Sprinkler Foot Top'],
-  ['irrigation-band', 'Irrigation Band'],
-  ['clamp-63', 'Clamp 63'],
+  ['sprinkler-c-clamp', 'Sprinkler C Clamp / EPC'],
+  ['sprinkler-latch-clip', 'Sprinkler Latch Clamp / Clip'],
+  ['sprinkler-foot-button', 'Sprinkler Foot Button'],
+]);
+const hardwareProducts = new Map([
+  ['washers', 'Washers'],
+  ['fasteners', 'Anchor Fasteners'],
+  ['bolts', 'Bolts'],
+  ['laser-cut-trim', 'Laser-Cut Decorative Metal Trim Strip'],
 ]);
 const params = new URLSearchParams(location.search);
 
 function enquiryProduct(slug, variant) {
-  const product = products.get(slug) || irrigationProducts.get(slug);
+  const product = products.get(slug) || irrigationProducts.get(slug) || hardwareProducts.get(slug);
   if (!product) return '';
   const name = tr(product);
   if (slug === 'outdoor' && ['19', '24', '36'].includes(variant))
     return name + ' (' + tr('Size') + ' ' + variant + ')';
   if (slug === 'trolley' && ['Black', 'White', 'Grey'].includes(variant))
     return name + ' (' + tr(variant) + ')';
+  if (irrigationProducts.has(slug) && ['50', '63', '75', '90', '110'].includes(variant))
+    return name + ' (' + variant + ' ' + tr('mm') + ')';
   return name;
 }
 

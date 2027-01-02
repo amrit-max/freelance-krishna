@@ -64,10 +64,9 @@ html { scroll-padding-bottom:82px; }
 .site-credit {
   display:flex; align-items:center; justify-content:center; gap:.7em;
   border-top:1px solid #ffffff26; padding-block:9px;
-  color:#aec1da; text-transform:uppercase; letter-spacing:.15em;
-  font-size:clamp(.625rem,2.7vw,.75rem); font-weight:750;
+  color:#aec1da; letter-spacing:.05em;
+  font-size:clamp(.8125rem,2.7vw,.9375rem); font-weight:700;
 }
-.site-credit span { font-size:1.3em; letter-spacing:0; }
 .site-credit a { display:inline-flex; align-items:center; min-height:44px; color:#ff696d; }
 .site-credit a:is(:hover,:focus-visible) { color:white; text-decoration:underline; text-underline-offset:4px; }
 .contact-art { display:grid; justify-items:start; gap:26px; }
@@ -77,13 +76,16 @@ html { scroll-padding-bottom:82px; }
   display:inline-flex; align-items:center; gap:10px; margin-top:8px;
   min-height:44px; font-weight:750; font-size:1.15rem;
 }
+.contact-intro .call-link { display:flex; width:fit-content; }
+.contact-intro .call-link + .call-link { margin-top:0; }
 .email-link {
   display:flex; width:fit-content; max-width:100%; align-items:center; gap:10px;
   min-height:44px; font-size:.96rem; font-weight:600; overflow-wrap:anywhere;
 }
 .footer-address .email-link { grid-column:1/-1; gap:12px; font-size:inherit; }
-.site-footer .call-link { grid-column:1/-1; width:fit-content; gap:12px; margin:0; white-space:nowrap; font-size:1rem; }
-.footer-address .call-link { margin-bottom:-12px; }
+.footer-phones { display:grid; grid-column:1/-1; }
+.site-footer .call-link { width:fit-content; gap:12px; margin:0; white-space:nowrap; font-size:1rem; }
+.footer-address .footer-phones { margin-bottom:-12px; }
 .email-link:hover span { text-decoration:underline; text-underline-offset:4px; }
 .call-link svg, .email-link svg { color:var(--orange); }
 @media(max-width:405px) {
@@ -142,17 +144,20 @@ html { scroll-padding-bottom:82px; }
 .products h2::after { display:none; }
 .cards { gap:clamp(15px,1.5vw,24px); }
 @media (min-width:1121px) {
-  /* Keep the three appliance products and the four fittings in separate rows. */
+  /* Group the three appliances, three sprinkler fittings and four hardware products by row. */
   .cards { grid-template-columns:repeat(12,minmax(0,1fr)); }
-  .cards article[data-category="appliances"] { grid-column:span 4; }
-  .cards article[data-category="irrigation"] { grid-column:span 3; }
+  .cards article { grid-column:span 4; }
+  .cards article[data-category="hardware"] { grid-column:span 3; }
 }
 .cards article {
   display:flex; flex-direction:column; padding:clamp(16px,1.6vw,25px);
   gap:18px; border-radius:16px; align-items:stretch;
 }
 .cards figure { width:100%; }
-.cards figure img { width:100%; aspect-ratio:3/2; object-fit:contain; }
+.cards figure img { background:white; width:100%; aspect-ratio:3/2; object-fit:contain; }
+#laser-cut-trim .photo-link { overflow:hidden; }
+#laser-cut-trim .photo-link span { position:relative; }
+#laser-cut-trim .photo-link img { rotate:58deg; scale:1.48; }
 .cards figcaption,.photo-link span { min-height:24px; margin-top:10px; font-size:.8rem; }
 .cards figcaption { line-height:24px; }
 .card-copy { flex:1; justify-content:flex-start; }
@@ -178,6 +183,10 @@ html { scroll-padding-bottom:82px; }
 }
 .variants button:hover { border-color:var(--navy); }
 .variants button[aria-pressed=true] { color:white; background:var(--navy); border-color:var(--navy); }
+.pipe-sizes { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.pipe-sizes span { grid-column:1/-1; }
+.pipe-sizes span:first-child { margin-bottom:4px; font-weight:500; }
+.pipe-sizes button { min-width:0; min-height:44px; padding-inline:2px; }
 .colours { gap:4px; font-size:.78rem; }
 .colours button { display:flex; align-items:center; gap:4px; padding-inline:5px; }
 .colours button::before {
@@ -327,7 +336,7 @@ html { scroll-padding-bottom:82px; }
   .fan-button { width:min(29%,150px); left:max(38.8%,50% - 58px); top:35%; }
   .products { width:100%; padding-bottom:28px; }
   .range-heading { justify-content:center; gap:18px; width:90%; margin:auto; }
-  .range-heading .categories { width:100%; max-width:420px; gap:3px; }
+  .range-heading .categories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; max-width:420px; gap:3px; }
   .range-heading .categories button { padding:8px 6px; font-size:.8rem; }
   .products h2::after { display:block; }
   .cards {

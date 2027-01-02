@@ -226,13 +226,8 @@ if (categories) {
     cards.querySelectorAll('.product-help[open]').forEach(details => { details.open = false; });
     cards.scrollLeft = 0;
     syncProducts();
-    updateChat(
-      category === 'irrigation'
-        ? 'Irrigation fittings'
-        : category === 'appliances'
-          ? 'Stands & trolleys'
-          : null
-    );
+    const topics = { irrigation: 'Irrigation fittings', appliances: 'Stands & trolleys', hardware: 'Hardware' };
+    updateChat(topics[category] || null);
   });
 }
 
@@ -326,8 +321,7 @@ if (form) {
   const statusLine = one('#status');
   const { name: customer, phone, message, access_key: key, kind, city, quantity } = form.elements;
   const slug = params.get('product');
-  const irrigation = irrigationProducts.has(slug);
-  const product = products.get(slug) || irrigationProducts.get(slug);
+  const appliance = products.has(slug);
   const emailEnabled = key.value && !key.value.startsWith('[');
   const type = params.get('type');
   if (type === 'bulk' || type === 'dealer') kind.value = type;
@@ -338,9 +332,9 @@ if (form) {
     city.disabled = quantity.disabled = !trade;
     const subject = kind.selectedOptions[0].textContent;
     const item = enquiryProduct(slug, params.get('variant'));
-    const brand = irrigation || !product ? 'Aastha Irrigation Solutions' : 'Krishna';
+    const brand = appliance ? 'Krishna' : 'Aastha Irrigation Solutions';
     form.elements.subject.value = [brand, item, subject].filter(Boolean).join(' ');
-    const dimensions = (irrigation ? [] : ['width', 'depth'])
+    const dimensions = (appliance ? ['width', 'depth'] : [])
       .map((k) => {
         const value = Number(params.get(k));
         if (value >= 0.1 && value <= 999)
